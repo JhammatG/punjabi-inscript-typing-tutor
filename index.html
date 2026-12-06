@@ -7,14 +7,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Mukta+Mahee:wght@400;600&family=Noto+Serif+Gurmukhi:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* layout: header, lesson tabs, practice sheet, keyboard — one column */
-:root{--bg:#f3f5f9;--card:#fff;--ink:#17213c;--mute:#586380;--line:#d3d9e8;--accent:#2f4bb5;--on:#fff;--tray:#dfe5f2;--cap:#fff;--cap2:#eef1f9;--capline:#aeb8d4;--capshadow:rgba(23,33,60,.22);--mark:#f2b01e;--markink:#241a00;--ok:#1c7a4d;--bad:#c0362c;
+:root{--bg:#fbf3df;--card:#fffdf6;--ink:#2b1b10;--mute:#6a5846;--line:#e6d5ad;--accent:#1b6a4a;--on:#fff;--tray:#efe0b8;--cap:#fffdf6;--cap2:#f6ead0;--capline:#c8b58a;--capshadow:rgba(70,40,10,.24);--mark:#f2b01e;--markink:#2a1c00;--ok:#1c7a4d;--bad:#b3261e;--red:#a8201a;--green:#1b6a4a;
 --head:'Noto Serif Gurmukhi',serif;--body:'Mukta Mahee',sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11162a;--card:#1a213a;--ink:#e9ecf6;--mute:#a4adc8;--line:#333d60;--accent:#93a7ff;--on:#0d1330;--ok:#62cf98;--bad:#ff8a7d;--tray:#0c1122;--cap:#2c3558;--cap2:#232b4a;--capline:#0a0f20;--capshadow:rgba(0,0,0,.5);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#11162a;--card:#1a213a;--ink:#e9ecf6;--mute:#a4adc8;--line:#333d60;--accent:#93a7ff;--on:#0d1330;--ok:#62cf98;--bad:#ff8a7d;--tray:#0c1122;--cap:#2c3558;--cap2:#232b4a;--capline:#0a0f20;--capshadow:rgba(0,0,0,.5);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17120d;--card:#231b13;--ink:#f4e9d3;--mute:#bba98c;--line:#4b3d29;--accent:#6fd0a0;--on:#08170f;--ok:#7fd9a6;--bad:#ff8f80;--red:#d6453c;--green:#2f9a70;--tray:#110d08;--cap:#3b2f22;--cap2:#2e251a;--capline:#0b0805;--capshadow:rgba(0,0,0,.55);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17120d;--card:#231b13;--ink:#f4e9d3;--mute:#bba98c;--line:#4b3d29;--accent:#6fd0a0;--on:#08170f;--ok:#7fd9a6;--bad:#ff8f80;--red:#d6453c;--green:#2f9a70;--tray:#110d08;--cap:#3b2f22;--cap2:#2e251a;--capline:#0b0805;--capshadow:rgba(0,0,0,.55);color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
 main{max-width:1320px;margin:auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:14px}
-h1{font:700 1.6rem/1.4 var(--head);margin:0}
+h1{font:700 1.6rem/1.4 var(--head);margin:0;color:var(--accent)}
 p{margin:0}.mute{color:var(--mute)}
 button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:5px 12px;cursor:pointer}
 button:focus-visible,textarea:focus-visible{outline:3px solid var(--mark);outline-offset:1px}
@@ -22,7 +22,25 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--mark);outlin
 button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
 .sheet{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;text-align:center}
 #target{font:600 2.4rem/1.7 var(--head);overflow-wrap:anywhere}
-#typed{font:400 1.7rem/1.7 var(--body);color:var(--ok);min-height:1.7em;overflow-wrap:anywhere;border-bottom:2px dashed var(--line)}
+#typed{font:400 1.25rem/1.4 var(--body);color:var(--ok);min-height:1.4em;overflow-wrap:anywhere;border-bottom:2px dashed var(--line)}
+#ltitle{font-size:.9rem;font-weight:600;color:var(--accent);letter-spacing:.01em}
+.bar{height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin:-4px -4px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--mark));border-radius:4px}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .25s ease}}
+#target .td{color:var(--ok)}#target .tr{color:var(--ink);opacity:.35}
+#target .tc{background:var(--mark);color:var(--markink);border-radius:6px;box-shadow:0 0 0 3px var(--mark)}
+#done{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:16px;row-gap:2px}
+#stars{display:flex;gap:6px;font-size:2.2rem;line-height:1.1}
+#stars span{color:var(--line)}#stars span.on{color:var(--mark);text-shadow:0 1px 0 #a87400}
+@media (prefers-reduced-motion:no-preference){#stars span.on{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i)*.15s)}}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}to{transform:scale(1) rotate(0)}}
+#dtitle{font:700 1.5rem/1.4 var(--head);color:var(--accent)}
+.big{display:flex;gap:28px;justify-content:center}
+.big div{min-width:120px;padding:4px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+.big b{display:block;font:700 2rem/1.2 var(--body);font-variant-numeric:tabular-nums;color:var(--ink)}
+.big small{display:block;color:var(--mute);font-size:.78rem;line-height:1.2;padding-bottom:2px}
+#end button{padding:7px 18px}
+#end button.primary{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
 #seq{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
 #seq span{min-width:30px;padding:0 5px;border:1px solid var(--line);border-radius:5px;color:var(--mute)}
 #seq span.done{color:var(--ok);border-color:var(--ok)}
@@ -63,11 +81,18 @@ button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);
 .sel::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 select{appearance:none;width:100%;font:inherit;font-size:.92rem;font-weight:600;color:var(--ink);background:var(--card);border:1.5px solid var(--accent);border-radius:10px;padding:10px 40px 10px 14px;cursor:pointer}
 select:focus-visible{outline:3px solid var(--mark);outline-offset:1px}
+/* phulkari-style strip */
+.phul{height:10px;border-radius:3px;background:
+linear-gradient(135deg,var(--red) 25%,transparent 25%) -6px 0/12px 10px,
+linear-gradient(225deg,var(--red) 25%,transparent 25%) -6px 0/12px 10px,
+linear-gradient(315deg,var(--mark) 25%,transparent 25%) 0 0/12px 10px,
+linear-gradient(45deg,var(--mark) 25%,transparent 25%) 0 0/12px 10px,
+var(--green);box-shadow:0 0 0 1px var(--line)}
 [hidden]{display:none!important}
 /* compact: fit one screen */
 main{padding:10px 16px;gap:8px}
 h1{font-size:1.3rem;line-height:1.3}
-header p{font-size:.88rem;line-height:1.35;margin-bottom:12px}
+header p{font-size:.88rem;line-height:1.35;margin-bottom:6px}
 header{text-align:center;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
 header h1{text-align:left}
 header .by{font-size:.85rem;color:var(--mute);text-align:right}
@@ -76,8 +101,9 @@ header p{flex:0 0 100%}
 .side{padding:10px 12px;gap:8px}
 .mainc{gap:8px}
 .sheet{padding:8px 12px;gap:4px}
-#target{font-size:clamp(1.7rem,6vh,2.5rem);line-height:1.5}
-#typed{font-size:1.25rem;line-height:1.4;min-height:1.4em}
+#target{font-size:clamp(1.7rem,6vh,2.5rem);line-height:1.5;padding:2px 0}
+.phul{height:8px}
+#done{padding:0}#stars{font-size:clamp(1.5rem,4.6vh,2rem)}#dtitle{font-size:1.3rem}.big{grid-column:1/-1;gap:14px}.big div{padding:1px 14px}.big b{font-size:1.45rem;line-height:1.25}.big small{padding-bottom:1px}#end button{padding:4px 16px}
 #seq span{font-size:.9rem;line-height:1.35}
 #hint{min-height:1.4em;font-size:.95rem}
 #kb{gap:4px;padding:8px 10px 6px;border-radius:14px}
@@ -89,7 +115,7 @@ header p{flex:0 0 100%}
 .key.home::after{bottom:3px;height:2px}
 .wide,.space{padding-top:0}.space{height:clamp(32px,5.4vh,46px)}
 .legend{gap:2px 10px;margin-top:2px;font-size:.7rem}.legend .chip{width:11px;height:11px}
-.mainc>p.mute{font-size:.72rem;line-height:1.35}
+.foot{margin-top:44px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}.foot p.mute{font-size:.8rem;line-height:1.45}
 .st{padding-bottom:5px}.st b{font-size:1.1rem}
 .side button{padding:4px 10px}
 select{padding:7px 36px 7px 12px}
@@ -102,28 +128,35 @@ select{padding:7px 36px 7px 12px}
 <header><h1>ਇਨਸਕ੍ਰਿਪਟ ਟਾਈਪਿੰਗ ਟਿਊਟਰ</h1>
 <span class="by">ਤਿਆਰਕਰਤਾ : ਗੌਰਵ ਝੰਮਟ</span>
 <p class="mute">ਗੁਰਮੁਖੀ ਕੀਬੋਰਡ ਇੰਸਟਾਲ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ।<br>ਆਪਣੇ ਆਮ ਅੰਗਰੇਜ਼ੀ (QWERTY) ਕੀਬੋਰਡ ਨਾਲ ਟਾਈਪ ਕਰੋ ਜਾਂ ਹੇਠਾਂ ਬਟਨ ਦਬਾਓ।</p></header>
+<div class="phul" aria-hidden="true"></div>
 <div class="layout">
 <div class="side left" aria-label="ਪਾਠ"><div class="pick"><label>ਪਾਠ ਚੁਣੋ</label><div id="sels"></div></div>
 <div id="toggles"><button id="tHint" type="button"></button><button id="tKb" type="button"></button></div></div>
 <div class="mainc">
 <section class="sheet">
-<div id="target"></div><div id="typed"></div><div id="seq"></div><p id="hint" aria-live="polite"></p>
+<div class="bar" role="progressbar" aria-label="ਪਾਠ ਦੀ ਤਰੱਕੀ" aria-valuemin="0" aria-valuemax="100"><i id="barfill"></i></div>
+<div id="ltitle"></div>
+<div id="target"></div><div id="typed"></div><div id="seq"></div>
+<div id="done" hidden><div id="stars" aria-hidden="true"></div><div id="dtitle">ਪਾਠ ਪੂਰਾ ਹੋਇਆ!</div>
+<div class="big"><div><b id="dacc">–</b><small>ਸ਼ੁੱਧਤਾ</small></div><div><b id="dspd">–</b><small>ਕੁੰਜੀਆਂ/ਮਿੰਟ</small></div></div></div>
+<p id="hint" aria-live="polite"></p>
 <div class="row" id="end" style="justify-content:center" hidden><button id="redo">ਇਹ ਪਾਠ ਦੁਬਾਰਾ ਕਰੋ</button><button id="next">ਅਗਲਾ ਪਾਠ</button></div>
 </section>
 <div id="kb" aria-label="ਸਕਰੀਨ ਕੀਬੋਰਡ"></div>
-<p class="mute">ਇਹ ਲੇਆਉਟ ਯੂਨੀਕੋਡ CLDR ਵਿੱਚ ਦਰਜ ਵਿੰਡੋਜ਼ (ਸੰਸਕਰਣ 10) ਦੀ ਪੰਜਾਬੀ ਲੇਆਉਟ 'ਤੇ ਆਧਾਰਿਤ ਹੈ। AltGr ਵਾਲੇ ਅੱਖਰ ਇਸ ਟਿਊਟਰ ਵਿੱਚ ਸ਼ਾਮਲ ਨਹੀਂ ਹਨ। ਸੁਝਾਅ ਜਾਂ ਗ਼ਲਤੀ ਦੱਸਣ ਲਈ <a href="https://github.com/JhammatG/punjabi-inscript-typing-tutor/issues" target="_blank" rel="noopener">ਇੱਥੇ ਲਿਖੋ</a>।</p>
-<details class="help"><summary>ਵਿੰਡੋਜ਼ ਵਿੱਚ ਪੰਜਾਬੀ ਇਨਸਕ੍ਰਿਪਟ ਕੀਬੋਰਡ ਕਿਵੇਂ ਜੋੜੀਏ?</summary>
-<ol><li>Settings → Time &amp; language → Language &amp; region ਖੋਲ੍ਹੋ।</li>
-<li>Add a language ਦਬਾ ਕੇ Punjabi (Gurmukhi) ਚੁਣੋ। ਇਸ ਨਾਲ ਇਨਸਕ੍ਰਿਪਟ ਕੀਬੋਰਡ ਆਪਣੇ-ਆਪ ਆ ਜਾਂਦਾ ਹੈ।</li>
-<li>ਭਾਸ਼ਾ ਬਦਲਣ ਲਈ Windows + Space ਦਬਾਓ।</li>
-<li>ਸਕਰੀਨ ਕੀਬੋਰਡ ਵੇਖਣ ਲਈ Windows + Ctrl + O ਦਬਾਓ।</li></ol>
-<p>ਇਸ ਟੂਲ ਵਿੱਚ ਅਭਿਆਸ ਕਰਨ ਲਈ ਇਹ ਕੀਬੋਰਡ ਜੋੜਨਾ ਜ਼ਰੂਰੀ ਨਹੀਂ। Mac ਅਤੇ Linux ਵਿੱਚ ਕੁਝ ਕੁੰਜੀਆਂ ਵੱਖਰੀਆਂ ਹੋ ਸਕਦੀਆਂ ਹਨ।</p></details></div>
+</div>
 <div class="side stats right" aria-label="ਤਰੱਕੀ">
 <div class="st"><span>ਸ਼ਬਦ/ਵਾਕ</span><b id="prog">–</b></div>
 <div class="st"><span>ਸ਼ੁੱਧਤਾ</span><b id="acc">–</b></div>
 <div class="st"><span>ਗਤੀ<small>ਕੁੰਜੀਆਂ/ਮਿੰਟ</small></span><b id="spd">–</b></div>
 <button id="again">ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ</button></div>
 </div>
+<footer class="foot"><p class="mute">ਇਹ ਲੇਆਉਟ ਯੂਨੀਕੋਡ CLDR ਵਿੱਚ ਦਰਜ ਵਿੰਡੋਜ਼ (ਸੰਸਕਰਣ 10) ਦੀ ਪੰਜਾਬੀ ਲੇਆਉਟ 'ਤੇ ਆਧਾਰਿਤ ਹੈ। AltGr ਵਾਲੇ ਅੱਖਰ ਇਸ ਟਿਊਟਰ ਵਿੱਚ ਸ਼ਾਮਲ ਨਹੀਂ ਹਨ। ਸੁਝਾਅ ਜਾਂ ਗ਼ਲਤੀ ਦੱਸਣ ਲਈ <a href="https://github.com/JhammatG/punjabi-inscript-typing-tutor/issues" target="_blank" rel="noopener">ਇੱਥੇ ਲਿਖੋ</a>।</p>
+<details class="help"><summary>ਵਿੰਡੋਜ਼ ਵਿੱਚ ਪੰਜਾਬੀ ਇਨਸਕ੍ਰਿਪਟ ਕੀਬੋਰਡ ਕਿਵੇਂ ਜੋੜੀਏ?</summary>
+<ol><li>Settings → Time &amp; language → Language &amp; region ਖੋਲ੍ਹੋ।</li>
+<li>Add a language ਦਬਾ ਕੇ Punjabi (Gurmukhi) ਚੁਣੋ। ਇਸ ਨਾਲ ਇਨਸਕ੍ਰਿਪਟ ਕੀਬੋਰਡ ਆਪਣੇ-ਆਪ ਆ ਜਾਂਦਾ ਹੈ।</li>
+<li>ਭਾਸ਼ਾ ਬਦਲਣ ਲਈ Windows + Space ਦਬਾਓ।</li>
+<li>ਸਕਰੀਨ ਕੀਬੋਰਡ ਵੇਖਣ ਲਈ Windows + Ctrl + O ਦਬਾਓ।</li></ol>
+<p>ਇਸ ਟੂਲ ਵਿੱਚ ਅਭਿਆਸ ਕਰਨ ਲਈ ਇਹ ਕੀਬੋਰਡ ਜੋੜਨਾ ਜ਼ਰੂਰੀ ਨਹੀਂ। Mac ਅਤੇ Linux ਵਿੱਚ ਕੁਝ ਕੁੰਜੀਆਂ ਵੱਖਰੀਆਂ ਹੋ ਸਕਦੀਆਂ ਹਨ।</p></details></footer>
 </main>
 <script>
 const ROWS=[
@@ -196,12 +229,20 @@ start(LESSONS[i][1].split(LESSONS[i][2]||' '))}
 function start(list){items=list.map(nfd);n=pos=good=bad=ms=last=0;miss={};finished=false;render()}
 function render(msg,err){
 const t=items[n]||'';$('end').hidden=!finished;
-$('target').textContent=finished?'ਪਾਠ ਪੂਰਾ ਹੋਇਆ':t||'ਲਿਖਤ ਪੇਸਟ ਕਰੋ';
-$('typed').textContent=finished?'':t.slice(0,pos);
+$('ltitle').hidden=finished;$('ltitle').textContent=LESSONS[lesson][0].replace(/^(\d+)\.\s*/,'ਪਾਠ $1 · ');
+const tg=$('target');tg.hidden=finished;$('seq').hidden=finished;$('done').hidden=!finished;tg.textContent='';
+if(!finished){if(!t)tg.textContent='ਲਿਖਤ ਪੇਸਟ ਕਰੋ';else{const len=MAP[t.slice(pos,pos+2)]?2:1,part=(c,x)=>{if(!x)return;const e=document.createElement('span');e.className=c;e.textContent=x;tg.appendChild(e)};
+part('td',t.slice(0,pos));part('tc',t.slice(pos,pos+len));part('tr',t.slice(pos+len))}}
+tg.setAttribute('aria-label',t);$('typed').hidden=finished;$('typed').textContent=finished?'':t.slice(0,pos);
+const pct=finished?100:items.length?Math.round(100*(n+pos/Math.max(1,t.length))/items.length):0;$('barfill').style.width=pct+'%';document.querySelector('.bar').setAttribute('aria-valuenow',pct);
 $('seq').innerHTML='';if(!finished)[...t].forEach((c,i)=>{const s=document.createElement('span');s.textContent=show(c);s.className=i<pos?'done':i===pos?'cur':'';$('seq').appendChild(s)});
 Object.values(keys).forEach(k=>k.classList.remove('next'));
 let h='';
-if(finished){const a=accuracy(),w=Object.entries(miss).sort((x,y)=>y[1]-x[1]).slice(0,3).map(x=>show(x[0]));
+if(finished){const a=accuracy(),sp=ms>2000?Math.round(good/(ms/60000)):'–',st=a>=95?3:a>=85?2:1;
+$('stars').innerHTML=[1,2,3].map(i=>`<span class="${i<=st?'on':''}" style="--i:${i-1}">★</span>`).join('');
+$('dacc').textContent=a+'%';$('dspd').textContent=sp;
+$('redo').className=a>=95?'':'primary';$('next').className=a>=95?'primary':'';
+const w=Object.entries(miss).sort((x,y)=>y[1]-x[1]).slice(0,3).map(x=>show(x[0]));
 h=(a>=95?'ਸ਼ਾਬਾਸ਼! ਤੁਸੀਂ ਅਗਲੇ ਪਾਠ ਲਈ ਤਿਆਰ ਹੋ।':'95% ਸ਼ੁੱਧਤਾ ਤੱਕ ਇਹ ਪਾਠ ਦੁਹਰਾਓ।')+(w.length?' ਹੋਰ ਅਭਿਆਸ ਵਾਲੇ ਅੱਖਰ: '+w.join(', '):'')}
 else if(t){const c=t[pos],m=MAP[c];if(m&&hintsOn){keys[m.code].classList.add('next');if(m.shift)keys.ShiftLeft.classList.add('next');
 const lab=ROWS.flat().find(k=>k[0]===m.code)[1];const side=FINGER[m.code]||'';
