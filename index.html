@@ -169,9 +169,10 @@ function applyPrefs(save){$('tHint').textContent=hintsOn?'ਅੱਖਰਾਂ ਦ
 if(save)try{localStorage.setItem('inscript-prefs',JSON.stringify({h:hintsOn,k:kbOn}))}catch(e){}}
 $('tHint').onclick=e=>{hintsOn=!hintsOn;e.currentTarget.blur();applyPrefs(true);render()};
 $('tKb').onclick=e=>{kbOn=!kbOn;e.currentTarget.blur();applyPrefs(true)};
-function tabs(){const best=store.get(),sel=$('lessonSel');sel.innerHTML='';LESSONS.map(l=>l[0]).forEach((name,i)=>{const o=document.createElement('option');o.value=i;o.textContent=name+(best[i]?` ✓ ${best[i]}%`:'');sel.appendChild(o)});sel.value=lesson}
+function tabs(){const best=store.get(),sel=$('lessonSel');sel.innerHTML='';LESSONS.map(l=>l[0]).forEach((name,i)=>{const o=document.createElement('option');o.value=i;o.textContent=name+(best[i]?` ✓ ${best[i]}%`:'');sel.appendChild(o)});const ph=document.createElement('option');ph.value=-1;ph.textContent='ਕਤਾਰ ਅਨੁਸਾਰ';ph.hidden=true;sel.insertBefore(ph,sel.firstChild);sel.value=chosen?lesson:-1}
 $('lessonSel').onchange=e=>{const v=+e.target.value;e.target.blur();select(v)};
-function select(i){lesson=i;tabs();
+let chosen=false;
+function select(i){lesson=i;chosen=true;tabs();
 start(LESSONS[i][1].split(LESSONS[i][2]||' '))}
 function start(list){items=list.map(nfd);n=pos=good=bad=ms=last=0;miss={};finished=false;render()}
 function render(msg,err){
@@ -203,7 +204,7 @@ const m=BYCODE[e.code];if(!m)return;e.preventDefault();if(e.repeat)return;
 const c=m[e.shiftKey?1:0];if(c)press(c)});
 $('again').onclick=$('redo').onclick=e=>{e.currentTarget.blur();start(items)};
 $('next').onclick=e=>{e.currentTarget.blur();select(lesson+1)};
-prefs();applyPrefs(false);select(0);
+prefs();applyPrefs(false);select(0);chosen=false;tabs();
 </script>
 </body>
 </html>
