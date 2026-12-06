@@ -58,6 +58,7 @@ button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);
 .legend .chip{position:static;width:14px;height:14px;border-radius:4px;border:1px solid var(--capline);background:linear-gradient(var(--tint),var(--tint)),var(--cap)}
 .help{font-size:.85rem;color:var(--mute)}.help summary{cursor:pointer;font-weight:600;color:var(--ink)}.help ol{margin:6px 0;padding-left:22px}.help p{margin:4px 0}
 .pick{display:flex;flex-direction:column;gap:6px}.pick label{font-weight:600}
+#sels{display:flex;flex-direction:column;gap:8px}
 .sel{position:relative;width:100%}
 .sel::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 select{appearance:none;width:100%;font:inherit;font-size:.92rem;font-weight:600;color:var(--ink);background:var(--card);border:1.5px solid var(--accent);border-radius:10px;padding:10px 40px 10px 14px;cursor:pointer}
@@ -102,7 +103,7 @@ select{padding:7px 36px 7px 12px}
 <span class="by">ਤਿਆਰਕਰਤਾ : ਗੌਰਵ ਝੰਮਟ</span>
 <p class="mute">ਗੁਰਮੁਖੀ ਕੀਬੋਰਡ ਇੰਸਟਾਲ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ।<br>ਆਪਣੇ ਆਮ ਅੰਗਰੇਜ਼ੀ (QWERTY) ਕੀਬੋਰਡ ਨਾਲ ਟਾਈਪ ਕਰੋ ਜਾਂ ਹੇਠਾਂ ਬਟਨ ਦਬਾਓ।</p></header>
 <div class="layout">
-<div class="side left" aria-label="ਪਾਠ"><div class="pick"><label for="lessonSel">ਪਾਠ ਚੁਣੋ</label><div class="sel"><select id="lessonSel"></select></div></div>
+<div class="side left" aria-label="ਪਾਠ"><div class="pick"><label>ਪਾਠ ਚੁਣੋ</label><div id="sels"></div></div>
 <div id="toggles"><button id="tHint" type="button"></button><button id="tKb" type="button"></button></div></div>
 <div class="mainc">
 <section class="sheet">
@@ -156,7 +157,7 @@ const LESSONS=[
 ['20. ਪੰਜਾਬੀ ਨਾਵਲਕਾਰਾਂ ਦੇ ਨਾਂ','ਨਾਨਕ ਸਿੰਘ\nਜਸਵੰਤ ਸਿੰਘ ਕੰਵਲ\nਗੁਰਦਿਆਲ ਸਿੰਘ\nਦਲੀਪ ਕੌਰ ਟਿਵਾਣਾ\nਰਾਮ ਸਰੂਪ ਅਣਖੀ\nਸੁਖਬੀਰ\nਮਿੱਤਰ ਸੈਨ ਮੀਤ\nਸੋਹਣ ਸਿੰਘ ਸੀਤਲ\nਪਾਲ ਕੌਰ\nਕਰਮਜੀਤ ਕੁੱਸਾ\nਬਲਦੇਵ ਸਿੰਘ ਸੜਕਨਾਮਾ\nਮਨਮੋਹਨ ਬਾਵਾ','\n'],
 ['21. ਪੰਜਾਬੀ ਨਾਟਕਕਾਰਾਂ ਦੇ ਨਾਂ','ਈਸ਼ਵਰ ਚੰਦਰ ਨੰਦਾ\nਬਲਵੰਤ ਗਾਰਗੀ\nਗੁਰਸ਼ਰਨ ਸਿੰਘ\nਹਰਚਰਨ ਸਿੰਘ\nਸੰਤ ਸਿੰਘ ਸੇਖੋਂ\nਕਪੂਰ ਸਿੰਘ ਘੁੰਮਣ\nਅਜਮੇਰ ਸਿੰਘ ਔਲਖ\nਆਤਮਜੀਤ\nਸਤੀਸ਼ ਕੁਮਾਰ ਵਰਮਾ\nਨੀਲਮ ਮਾਨ ਸਿੰਘ ਚੌਧਰੀ','\n'],
 ['22. ਪੰਜਾਬੀ ਵਾਰਤਕਕਾਰਾਂ ਦੇ ਨਾਂ','ਗੁਰਬਖ਼ਸ਼ ਸਿੰਘ ਪ੍ਰੀਤਲੜੀ\nਤੇਜਾ ਸਿੰਘ\nਪੂਰਨ ਸਿੰਘ\nਸ਼ਮਸ਼ੇਰ ਸਿੰਘ ਅਸ਼ੋਕ\nਕਪੂਰ ਸਿੰਘ\nਮੋਹਨ ਸਿੰਘ ਦੀਵਾਨਾ\nਸੰਤ ਸਿੰਘ ਸੇਖੋਂ\nਹਰਿਭਜਨ ਸਿੰਘ\nਕਰਤਾਰ ਸਿੰਘ ਦੁੱਗਲ\nਵਰਿਆਮ ਸਿੰਘ ਸੰਧੂ','\n']];
-const GROUPS=[[0,'ਕਤਾਰ ਅਨੁਸਾਰ'],[10,'ਮਾਤਰਾਂ ਅਤੇ ਪੈਰੀਂ ਅੱਖਰ'],[12,'ਮਨੋਰੰਜਕ ਅਭਿਆਸ'],[16,'ਪੰਜਾਬੀ ਸਾਹਿਤਕਾਰ']];
+const GROUPS=[[0,'ਕਤਾਰ ਅਨੁਸਾਰ'],[10,'ਮਾਤਰਾਂ ਅਤੇ ਪੈਰੀਂ ਅੱਖਰ'],[12,'ਮਨੋਰੰਜਕ ਪਾਠ'],[16,'ਪੰਜਾਬੀ ਸਾਹਿਤਕਾਰ']];
 const nfd=s=>s.normalize('NFD');
 const MAP={},BYCODE={};
 ROWS.flat().forEach(([code,,b,s])=>{if(code==='ShiftLeft')return;BYCODE[code]=[b,s];if(s)MAP[nfd(s)]={code,shift:true};if(b)MAP[nfd(b)]={code,shift:false}});
@@ -180,8 +181,11 @@ function applyPrefs(save){$('tHint').textContent=hintsOn?'ਅੱਖਰਾਂ ਦ
 if(save)try{localStorage.setItem('inscript-prefs',JSON.stringify({h:hintsOn,k:kbOn}))}catch(e){}}
 $('tHint').onclick=e=>{hintsOn=!hintsOn;e.currentTarget.blur();applyPrefs(true);render()};
 $('tKb').onclick=e=>{kbOn=!kbOn;e.currentTarget.blur();applyPrefs(true)};
-function tabs(){const best=store.get(),sel=$('lessonSel');sel.innerHTML='';let grp=sel;LESSONS.map(l=>l[0]).forEach((name,i)=>{const g=GROUPS.find(x=>x[0]===i);if(g){grp=document.createElement('optgroup');grp.label=g[1];sel.appendChild(grp)}const o=document.createElement('option');o.value=i;o.textContent=name+(best[i]?` ✓ ${best[i]}%`:'');grp.appendChild(o)});const ph=document.createElement('option');ph.value=-1;ph.textContent='ਕਤਾਰ ਅਨੁਸਾਰ';ph.hidden=true;sel.insertBefore(ph,sel.firstChild);sel.value=chosen?lesson:-1}
-$('lessonSel').onchange=e=>{const v=+e.target.value;e.target.blur();select(v)};
+function tabs(){const best=store.get(),box=$('sels'),names=LESSONS.map(l=>l[0]);box.innerHTML='';
+GROUPS.forEach(([from,label],gi)=>{const to=(GROUPS[gi+1]||[names.length])[0],w=document.createElement('div'),sel=document.createElement('select');w.className='sel';sel.setAttribute('aria-label',label);
+const ph=document.createElement('option');ph.value=-1;ph.textContent=label;ph.hidden=true;sel.appendChild(ph);
+for(let i=from;i<to;i++){const o=document.createElement('option');o.value=i;o.textContent=names[i]+(best[i]?` ✓ ${best[i]}%`:'');sel.appendChild(o)}
+sel.value=chosen&&lesson>=from&&lesson<to?lesson:-1;sel.onchange=e=>{const v=+e.target.value;e.target.blur();select(v)};w.appendChild(sel);box.appendChild(w)})}
 let chosen=false;
 function select(i){lesson=i;chosen=true;tabs();
 start(LESSONS[i][1].split(LESSONS[i][2]||' '))}
