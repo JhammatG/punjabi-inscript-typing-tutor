@@ -27,6 +27,7 @@ A free, browser-based tutor for learning Punjabi (Gurmukhi) InScript typing. No 
 
 ## ਸਰੋਤ ਅਤੇ ਧੰਨਵਾਦ
 
+- ਟੂਲ ਦੀ ਰੂਪ-ਰੇਖਾ, ਪਾਠਾਂ ਦਾ ਕ੍ਰਮ ਅਤੇ ਸਾਰੇ ਫ਼ੈਸਲੇ: ਗੌਰਵ ਝੰਮਟ। ਕੋਡ ਲਿਖਣ ਵਿੱਚ ਮਦਦ: Claude (AI)।
 - ਕੁੰਜੀਆਂ ਦੀ ਲੇਆਉਟ [Unicode CLDR](https://github.com/unicode-org/cldr) ਵਿੱਚ ਦਰਜ ਵਿੰਡੋਜ਼ ਦੀ ਪੰਜਾਬੀ ਲੇਆਉਟ 'ਤੇ ਆਧਾਰਿਤ ਹੈ।
 - ਫ਼ੌਂਟ: Mukta Mahee ਅਤੇ Noto Serif Gurmukhi, Google Fonts ਤੋਂ ਲੋਡ ਹੁੰਦੇ ਹਨ।
 
