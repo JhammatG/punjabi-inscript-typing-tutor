@@ -62,7 +62,6 @@ button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);
 .sel::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 select{appearance:none;width:100%;font:inherit;font-size:.92rem;font-weight:600;color:var(--ink);background:var(--card);border:1.5px solid var(--accent);border-radius:10px;padding:10px 40px 10px 14px;cursor:pointer}
 select:focus-visible{outline:3px solid var(--mark);outline-offset:1px}
-textarea{width:100%;min-height:90px;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
 [hidden]{display:none!important}
 /* compact: fit one screen */
 main{padding:10px 16px;gap:8px}
@@ -106,11 +105,6 @@ select{padding:7px 36px 7px 12px}
 <div class="side left" aria-label="ਪਾਠ"><div class="pick"><label for="lessonSel">ਪਾਠ ਚੁਣੋ</label><div class="sel"><select id="lessonSel"></select></div></div>
 <div id="toggles"><button id="tHint" type="button"></button><button id="tKb" type="button"></button></div></div>
 <div class="mainc">
-<section id="custom" class="row" hidden>
-<label for="own">ਆਪਣੀ ਯੂਨੀਕੋਡ ਪੰਜਾਬੀ ਲਿਖਤ ਇੱਥੇ ਪੇਸਟ ਕਰੋ:</label>
-<textarea id="own"></textarea>
-<button id="go">ਇਸ ਲਿਖਤ ਦਾ ਅਭਿਆਸ ਸ਼ੁਰੂ ਕਰੋ</button><span id="note" class="mute"></span>
-</section>
 <section class="sheet">
 <div id="target"></div><div id="typed"></div><div id="seq"></div><p id="hint" aria-live="polite"></p>
 <div class="row" id="end" style="justify-content:center" hidden><button id="redo">ਇਹ ਪਾਠ ਦੁਬਾਰਾ ਕਰੋ</button><button id="next">ਅਗਲਾ ਪਾਠ</button></div>
@@ -151,8 +145,7 @@ const LESSONS=[
 ['9. ਹੇਠਾਂ ਵਾਲੀ ਕਤਾਰ (ਪੂਰੀ)','ਮਨ ਵਸ ਸਨ ਲਵ ਮਲ ਨਲ ਯਮ ਵਲ ਨਸ ਨਸਲ ਲਸਣ ਨਵਲ ਮਨ। ਵਸ।'],
 ['10. ਤਿੰਨੋਂ ਕਤਾਰਾਂ','ਕਿਤਾਬ ਮੇਰਾ ਦੇਸ ਸਿਰ ਨਾਨਾ ਮਾਮਾ ਗੁਰੂ ਵੀਰ ਲਾਲ ਸਵੇਰ ਯਾਦ ਪਾਣੀ ਵਾਲ ਨਦੀ ਘਰ ਪੈਰ ਸ਼ਰਮ ਜ਼ਰਾ ਖ਼ਬਰ'],
 ['11. ਸੁਤੰਤਰ ਸਵਰ','ਆਪ ਇਹ ਉਸ ਏਕਤਾ ਈਸਾ ਊਠ ਓਟ ਐਨਕ ਔਰਤ ਅਸੀਸ ਆਸ ਇਨਾਮ'],
-['12. ਲਗਾਖਰ ਤੇ ਪੈਰੀਂ ਅੱਖਰ','ਪੰਜਾਬ ਸੰਤ ਮਾਂ ਨਹੀਂ ਪੱਤਾ ਸੱਚ ਬੱਚਾ ਪ੍ਰੇਮ ਪ੍ਰੀਤ ਸ੍ਵੈ ਪੜ੍ਹ ਪਿੰਡ'],
-['13. ਵਾਕ','ਇਹ ਮੇਰਾ ਘਰ ਹੈ।\nਅਸੀਂ ਪੰਜਾਬੀ ਬੋਲਦੇ ਹਾਂ।\nਕਿਤਾਬ ਮੇਜ ਉੱਤੇ ਪਈ ਹੈ।\nਬੱਚੇ ਬਾਗ ਵਿੱਚ ਖੇਡਦੇ ਹਨ।','\n']];
+['12. ਲਗਾਖਰ ਤੇ ਪੈਰੀਂ ਅੱਖਰ','ਪੰਜਾਬ ਸੰਤ ਮਾਂ ਨਹੀਂ ਪੱਤਾ ਸੱਚ ਬੱਚਾ ਪ੍ਰੇਮ ਪ੍ਰੀਤ ਸ੍ਵੈ ਪੜ੍ਹ ਪਿੰਡ']];
 const nfd=s=>s.normalize('NFD');
 const MAP={},BYCODE={};
 ROWS.flat().forEach(([code,,b,s])=>{if(code==='ShiftLeft')return;BYCODE[code]=[b,s];if(s)MAP[nfd(s)]={code,shift:true};if(b)MAP[nfd(b)]={code,shift:false}});
@@ -176,10 +169,10 @@ function applyPrefs(save){$('tHint').textContent=hintsOn?'ਅੱਖਰਾਂ ਦ
 if(save)try{localStorage.setItem('inscript-prefs',JSON.stringify({h:hintsOn,k:kbOn}))}catch(e){}}
 $('tHint').onclick=e=>{hintsOn=!hintsOn;e.currentTarget.blur();applyPrefs(true);render()};
 $('tKb').onclick=e=>{kbOn=!kbOn;e.currentTarget.blur();applyPrefs(true)};
-function tabs(){const best=store.get(),sel=$('lessonSel');sel.innerHTML='';[...LESSONS.map(l=>l[0]),'ਆਪਣੀ ਲਿਖਤ'].forEach((name,i)=>{const o=document.createElement('option');o.value=i;o.textContent=name+(best[i]?` ✓ ${best[i]}%`:'');sel.appendChild(o)});sel.value=lesson}
+function tabs(){const best=store.get(),sel=$('lessonSel');sel.innerHTML='';LESSONS.map(l=>l[0]).forEach((name,i)=>{const o=document.createElement('option');o.value=i;o.textContent=name+(best[i]?` ✓ ${best[i]}%`:'');sel.appendChild(o)});sel.value=lesson}
 $('lessonSel').onchange=e=>{const v=+e.target.value;e.target.blur();select(v)};
-function select(i){lesson=i;const own=i===LESSONS.length;$('custom').hidden=!own;tabs();
-if(own)start([]);else start(LESSONS[i][1].split(LESSONS[i][2]||' '))}
+function select(i){lesson=i;tabs();
+start(LESSONS[i][1].split(LESSONS[i][2]||' '))}
 function start(list){items=list.map(nfd);n=pos=good=bad=ms=last=0;miss={};finished=false;render()}
 function render(msg,err){
 const t=items[n]||'';$('end').hidden=!finished;
@@ -202,15 +195,12 @@ const accuracy=()=>Math.floor(100*good/Math.max(1,good+bad));
 function press(c){if(finished||!items[n])return;const now=Date.now();if(last)ms+=Math.min(now-last,5000);last=now;
 const d=nfd(c),t=items[n];
 if(t.startsWith(d,pos)){pos+=d.length;good++;if(pos>=t.length){n++;pos=0;if(n>=items.length){n=items.length-1;finished=true;
-if(lesson<LESSONS.length){const b=store.get();b[lesson]=Math.max(b[lesson]||0,accuracy());store.set(b);tabs()}}}render()}
+{const b=store.get();b[lesson]=Math.max(b[lesson]||0,accuracy());store.set(b);tabs()}}}render()}
 else{bad++;miss[t[pos]]=(miss[t[pos]]||0)+1;render(`ਤੁਸੀਂ ${show(c)} ਦਬਾਇਆ।`,true)}}
 document.addEventListener('keydown',e=>{
 if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='TEXTAREA'||finished||!items[n])return;
 const m=BYCODE[e.code];if(!m)return;e.preventDefault();if(e.repeat)return;
 const c=m[e.shiftKey?1:0];if(c)press(c)});
-function clean(text){let skipped=0;const lines=nfd(text).split(/\n+/).map(l=>[...l].filter(c=>{if(/\s/.test(c))return true;if(MAP[c])return true;skipped++;return false}).join('').replace(/\s+/g,' ').trim()).filter(Boolean);return{lines,skipped}}
-$('go').onclick=()=>{const{lines,skipped}=clean($('own').value);$('go').blur();
-$('note').textContent=!lines.length?'ਇਸ ਲਿਖਤ ਵਿੱਚ ਟਾਈਪ ਕਰਨ ਯੋਗ ਗੁਰਮੁਖੀ ਅੱਖਰ ਨਹੀਂ ਮਿਲੇ।':skipped?`${skipped} ਅੱਖਰ/ਚਿੰਨ੍ਹ ਇਸ ਟਿਊਟਰ ਵਿੱਚ ਨਹੀਂ ਹਨ, ਇਸ ਲਈ ਛੱਡ ਦਿੱਤੇ ਹਨ।`:'';start(lines)};
 $('again').onclick=$('redo').onclick=e=>{e.currentTarget.blur();start(items)};
 $('next').onclick=e=>{e.currentTarget.blur();select(lesson+1)};
 prefs();applyPrefs(false);select(0);
