@@ -67,8 +67,11 @@ textarea{width:100%;min-height:90px;font:inherit;background:var(--card);color:va
 /* compact: fit one screen */
 main{padding:10px 16px;gap:8px}
 h1{font-size:1.3rem;line-height:1.3}
-header p{font-size:.88rem;line-height:1.35}
-header{text-align:center}
+header p{font-size:.88rem;line-height:1.35;margin-bottom:12px}
+header{text-align:center;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
+header h1{text-align:left}
+header .by{font-size:.85rem;color:var(--mute);text-align:right}
+header p{flex:0 0 100%}
 .layout{gap:12px}
 .side{padding:10px 12px;gap:8px}
 .mainc{gap:8px}
@@ -97,7 +100,8 @@ select{padding:7px 36px 7px 12px}
 <body>
 <main>
 <header><h1>ਇਨਸਕ੍ਰਿਪਟ ਟਾਈਪਿੰਗ ਟਿਊਟਰ</h1>
-<p class="mute">ਗੁਰਮੁਖੀ ਕੀਬੋਰਡ ਇੰਸਟਾਲ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ। ਆਪਣੇ ਆਮ ਅੰਗਰੇਜ਼ੀ (QWERTY) ਕੀਬੋਰਡ ਨਾਲ ਟਾਈਪ ਕਰੋ ਜਾਂ ਹੇਠਾਂ ਬਟਨ ਦਬਾਓ।</p></header>
+<span class="by">ਤਿਆਰਕਰਤਾ : ਗੌਰਵ ਝੰਮਟ</span>
+<p class="mute">ਗੁਰਮੁਖੀ ਕੀਬੋਰਡ ਇੰਸਟਾਲ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ।<br>ਆਪਣੇ ਆਮ ਅੰਗਰੇਜ਼ੀ (QWERTY) ਕੀਬੋਰਡ ਨਾਲ ਟਾਈਪ ਕਰੋ ਜਾਂ ਹੇਠਾਂ ਬਟਨ ਦਬਾਓ।</p></header>
 <div class="layout">
 <div class="side left" aria-label="ਪਾਠ"><div class="pick"><label for="lessonSel">ਪਾਠ ਚੁਣੋ</label><div class="sel"><select id="lessonSel"></select></div></div>
 <div id="toggles"><button id="tHint" type="button"></button><button id="tKb" type="button"></button></div></div>
