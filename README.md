@@ -1,5 +1,7 @@
 # ਪੰਜਾਬੀ ਇਨਸਕ੍ਰਿਪਟ ਟਾਈਪਿੰਗ ਟਿਊਟਰ
 
+**[▶ ਹੁਣੇ ਅਭਿਆਸ ਕਰੋ / Practise now](https://jhammatg.github.io/punjabi-inscript-typing-tutor/)**
+
 ਗੁਰਮੁਖੀ (ਪੰਜਾਬੀ) ਇਨਸਕ੍ਰਿਪਟ ਟਾਈਪਿੰਗ ਸਿੱਖਣ ਲਈ ਇੱਕ ਮੁਫ਼ਤ ਟੂਲ, ਜੋ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਚੱਲਦਾ ਹੈ। ਕੁਝ ਇੰਸਟਾਲ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ।
 
 A free, browser-based tutor for learning Punjabi (Gurmukhi) InScript typing. No installation needed.
