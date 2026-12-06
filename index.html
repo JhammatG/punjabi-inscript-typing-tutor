@@ -88,6 +88,21 @@ linear-gradient(225deg,var(--red) 25%,transparent 25%) -6px 0/12px 10px,
 linear-gradient(315deg,var(--mark) 25%,transparent 25%) 0 0/12px 10px,
 linear-gradient(45deg,var(--mark) 25%,transparent 25%) 0 0/12px 10px,
 var(--green);box-shadow:0 0 0 1px var(--line)}
+/* modes, streak, save */
+.modes{display:flex;flex-direction:column;gap:4px}
+.modes small,.prog small{color:var(--mute);font-size:.78rem;line-height:1.3;text-align:center}
+.modes small:empty,.prog small:empty{display:none}
+.row2{display:flex;gap:6px}.side .row2 button{flex:1;width:auto;font-size:.85rem;padding:4px 6px}
+.prog{display:flex;flex-direction:column;gap:4px}
+.streak{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.streak svg{flex:none}.streak b{font-size:1.6rem;line-height:1;font-variant-numeric:tabular-nums}.streak small{display:block;color:var(--mute);font-size:.78rem;line-height:1.2}
+.goal .st2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}.goal .st2 b{font-size:1.05rem}
+.gbar{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:4px}
+.gbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--mark))}
+#week{display:flex;gap:6px;justify-content:center;margin-top:8px}
+#week span{width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
+#week span.on{background:var(--green);border-color:var(--green)}
+#week span.today{outline:2px solid var(--mark);outline-offset:1px}
 [hidden]{display:none!important}
 /* compact: fit one screen */
 main{padding:10px 16px;gap:8px}
@@ -103,6 +118,8 @@ header p{flex:0 0 100%}
 .sheet{padding:8px 12px;gap:4px}
 #target{font-size:clamp(1.7rem,6vh,2.5rem);line-height:1.5;padding:2px 0}
 .phul{height:8px}
+.sheet{min-height:30vh;justify-content:center}
+#stars[hidden]+#dtitle{grid-column:1/-1;text-align:center}
 #done{padding:0}#stars{font-size:clamp(1.5rem,4.6vh,2rem)}#dtitle{font-size:1.3rem}.big{grid-column:1/-1;gap:14px}.big div{padding:1px 14px}.big b{font-size:1.45rem;line-height:1.25}.big small{padding-bottom:1px}#end button{padding:4px 16px}
 #seq span{font-size:.9rem;line-height:1.35}
 #hint{min-height:1.4em;font-size:.95rem}
@@ -131,14 +148,17 @@ select{padding:7px 36px 7px 12px}
 <div class="phul" aria-hidden="true"></div>
 <div class="layout">
 <div class="side left" aria-label="ਪਾਠ"><div class="pick"><label>ਪਾਠ ਚੁਣੋ</label><div id="sels"></div></div>
-<div id="toggles"><button id="tHint" type="button"></button><button id="tKb" type="button"></button></div></div>
+<div class="modes"><button id="bWeak" type="button">ਕਮਜ਼ੋਰ ਅੱਖਰਾਂ ਦਾ ਅਭਿਆਸ</button><small id="weakl"></small>
+<button id="bTimed" type="button">60 ਸਕਿੰਟ ਦੀ ਚੁਣੌਤੀ</button><small id="bestl"></small></div>
+<div id="toggles"><button id="tHint" type="button"></button><button id="tKb" type="button"></button></div>
+<div class="prog"><div class="row2"><button id="bSave" type="button">ਤਰੱਕੀ ਸੰਭਾਲੋ</button><button id="bLoad" type="button">ਤਰੱਕੀ ਵਾਪਸ ਲਿਆਓ</button></div><small id="pmsg" aria-live="polite"></small><input id="fLoad" type="file" accept="application/json,.json" hidden></div></div>
 <div class="mainc">
 <section class="sheet">
 <div class="bar" role="progressbar" aria-label="ਪਾਠ ਦੀ ਤਰੱਕੀ" aria-valuemin="0" aria-valuemax="100"><i id="barfill"></i></div>
 <div id="ltitle"></div>
 <div id="target"></div><div id="typed"></div><div id="seq"></div>
 <div id="done" hidden><div id="stars" aria-hidden="true"></div><div id="dtitle">ਪਾਠ ਪੂਰਾ ਹੋਇਆ!</div>
-<div class="big"><div><b id="dacc">–</b><small>ਸ਼ੁੱਧਤਾ</small></div><div><b id="dspd">–</b><small>ਕੁੰਜੀਆਂ/ਮਿੰਟ</small></div></div></div>
+<div class="big" id="bigs"></div></div>
 <p id="hint" aria-live="polite"></p>
 <div class="row" id="end" style="justify-content:center" hidden><button id="redo">ਇਹ ਪਾਠ ਦੁਬਾਰਾ ਕਰੋ</button><button id="next">ਅਗਲਾ ਪਾਠ</button></div>
 </section>
@@ -148,9 +168,12 @@ select{padding:7px 36px 7px 12px}
 <div class="st"><span>ਸ਼ਬਦ/ਵਾਕ</span><b id="prog">–</b></div>
 <div class="st"><span>ਸ਼ੁੱਧਤਾ</span><b id="acc">–</b></div>
 <div class="st"><span>ਗਤੀ<small>ਕੁੰਜੀਆਂ/ਮਿੰਟ</small></span><b id="spd">–</b></div>
+<div class="streak"><svg width="30" height="34" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1c1.5 5-5 7-5 14a7 7 0 0 0 14 0c0-3-1.5-5-3-7 0 2-1 3-2 3 1-4-1-7-4-10z" fill="var(--red)"/><path d="M12 14c-.5 3-3 4-3 7a3 3 0 0 0 6 0c0-2-2-3-3-7z" fill="var(--mark)"/></svg><div><b id="sdays">0</b><small>ਦਿਨ ਲਗਾਤਾਰ ਅਭਿਆਸ</small></div></div>
+<div class="goal"><div class="st2"><span>ਅੱਜ ਦਾ ਟੀਚਾ</span><b id="gtxt">0 / 50</b></div><div class="gbar"><i id="gfill"></i></div><div id="week" aria-hidden="true"></div></div>
 <button id="again">ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ</button></div>
 </div>
 <footer class="foot"><p class="mute">ਇਹ ਲੇਆਉਟ ਯੂਨੀਕੋਡ CLDR ਵਿੱਚ ਦਰਜ ਵਿੰਡੋਜ਼ (ਸੰਸਕਰਣ 10) ਦੀ ਪੰਜਾਬੀ ਲੇਆਉਟ 'ਤੇ ਆਧਾਰਿਤ ਹੈ। AltGr ਵਾਲੇ ਅੱਖਰ ਇਸ ਟਿਊਟਰ ਵਿੱਚ ਸ਼ਾਮਲ ਨਹੀਂ ਹਨ। ਸੁਝਾਅ ਜਾਂ ਗ਼ਲਤੀ ਦੱਸਣ ਲਈ <a href="https://github.com/JhammatG/punjabi-inscript-typing-tutor/issues" target="_blank" rel="noopener">ਇੱਥੇ ਲਿਖੋ</a>।</p>
+<p class="mute">ਤੁਹਾਡੀ ਤਰੱਕੀ, ਲੜੀ ਅਤੇ ਕਮਜ਼ੋਰ ਅੱਖਰਾਂ ਦੀ ਸੂਚੀ ਸਿਰਫ਼ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ ਅਤੇ ਕਿਤੇ ਭੇਜੀ ਨਹੀਂ ਜਾਂਦੀ। ਡਿਵਾਈਸ ਬਦਲਣ ਲਈ ਖੱਬੇ ਪਾਸੇ ਦੇ "ਤਰੱਕੀ ਸੰਭਾਲੋ" ਅਤੇ "ਤਰੱਕੀ ਵਾਪਸ ਲਿਆਓ" ਬਟਨ ਵਰਤੋ।</p>
 <details class="help"><summary>ਵਿੰਡੋਜ਼ ਵਿੱਚ ਪੰਜਾਬੀ ਇਨਸਕ੍ਰਿਪਟ ਕੀਬੋਰਡ ਕਿਵੇਂ ਜੋੜੀਏ?</summary>
 <ol><li>Settings → Time &amp; language → Language &amp; region ਖੋਲ੍ਹੋ।</li>
 <li>Add a language ਦਬਾ ਕੇ Punjabi (Gurmukhi) ਚੁਣੋ। ਇਸ ਨਾਲ ਇਨਸਕ੍ਰਿਪਟ ਕੀਬੋਰਡ ਆਪਣੇ-ਆਪ ਆ ਜਾਂਦਾ ਹੈ।</li>
@@ -200,8 +223,26 @@ const MAP={},BYCODE={};
 ROWS.flat().forEach(([code,,b,s])=>{if(code==='ShiftLeft')return;BYCODE[code]=[b,s];if(s)MAP[nfd(s)]={code,shift:true};if(b)MAP[nfd(b)]={code,shift:false}});
 const $=id=>document.getElementById(id);
 const show=c=>c===' '?'␣':(/^\p{M}/u.test(c)?'◌':'')+c;
-let hintsOn=true,kbOn=true,lesson=0,items=[],n=0,pos=0,good=0,bad=0,ms=0,last=0,miss={},finished=false,sticky=false,keys={};
+let hintsOn=true,kbOn=true,lesson=0,items=[],n=0,pos=0,good=0,bad=0,ms=0,last=0,miss={},finished=false,sticky=false,keys={},mode='lesson',t0=0,timedRes=null,wlabel='';
 const store={get(){try{return JSON.parse(localStorage.getItem('inscript-best3'))||{}}catch(e){return{}}},set(v){try{localStorage.setItem('inscript-best3',JSON.stringify(v))}catch(e){}}};
+
+const GOAL=50;
+const jget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?v:d}catch(e){return d}};
+const jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const log={get:()=>jget('inscript-days',{}),set:v=>jset('inscript-days',v)};
+const weak={get:()=>jget('inscript-weak',{}),set:v=>jset('inscript-weak',v)};
+const best60={get:()=>jget('inscript-best60',{}),set:v=>jset('inscript-best60',v)};
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function streak(){const L=log.get(),d=new Date(),today=L[dkey(d)]||0;let s=0;if(today<GOAL)d.setDate(d.getDate()-1);while((L[dkey(d)]||0)>=GOAL){s++;d.setDate(d.getDate()-1)}return{s,today,L}}
+function addKeys(){const L=log.get(),k=dkey(new Date());L[k]=(L[k]||0)+1;const ks=Object.keys(L);if(ks.length>400){ks.sort().slice(0,ks.length-400).forEach(x=>delete L[x])}log.set(L);return L[k]}
+function streakUI(){const{s,today,L}=streak();$('sdays').textContent=s;$('gtxt').textContent=Math.min(today,GOAL)+' / '+GOAL;$('gfill').style.width=Math.min(100,100*today/GOAL)+'%';
+const wk=$('week');wk.innerHTML='';for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const sp=document.createElement('span'),c=L[dkey(d)]||0;if(c>=GOAL)sp.classList.add('on');if(i===0)sp.classList.add('today');sp.title=dkey(d)+': '+c;wk.appendChild(sp)}}
+function weakNote(c,hit){const w=weak.get();if(hit)w[c]=(w[c]||0)+2;else if(w[c]){w[c]-=1;if(w[c]<=0)delete w[c]}else return;weak.set(w)}
+const weakList=()=>Object.entries(weak.get()).filter(e=>e[1]>=2).sort((a,b)=>b[1]-a[1]).slice(0,5).map(e=>e[0]);
+function weakUI(){const l=weakList(),b=best60.get();$('weakl').textContent=l.length?'ਕਮਜ਼ੋਰ ਅੱਖਰ: '+l.map(show).join('  '):'';$('bestl').textContent=b.w?`ਸਭ ਤੋਂ ਵਧੀਆ: ${b.w} ਸ਼ਬਦ`:''}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ALLW=[...new Set(LESSONS.flatMap(l=>l[1].split(l[2]||' ')).map(nfd).filter(w=>w&&!/[।.,]/.test(w)))];
+const REALW=[...new Set([4,5,9,10,11].flatMap(i=>LESSONS[i][1].split(' ')).concat([12,13,14,15,16].flatMap(i=>LESSONS[i][1].split('\n'))).map(nfd).filter(w=>w&&!/[\s।]/.test(w)))];
 
 ROWS.forEach(r=>{const d=document.createElement('div');d.className='kr';r.forEach(([code,label,b,s])=>{
 const k=document.createElement('button');k.type='button';k.className='key';if(FIDX[code]!==undefined&&FIDX[code]<8)k.classList.add('f'+FIDX[code]);k.setAttribute('aria-label',label+' '+(b||'')+' '+(s||''));
@@ -224,47 +265,82 @@ const ph=document.createElement('option');ph.value=-1;ph.textContent=label;ph.hi
 for(let i=from;i<to;i++){const o=document.createElement('option');o.value=i;o.textContent=names[i]+(best[i]?` ✓ ${best[i]}%`:'');sel.appendChild(o)}
 sel.value=chosen&&lesson>=from&&lesson<to?lesson:-1;sel.onchange=e=>{const v=+e.target.value;e.target.blur();select(v)};w.appendChild(sel);box.appendChild(w)})}
 let chosen=false;
-function select(i){lesson=i;chosen=true;tabs();
+function select(i){mode='lesson';lesson=i;chosen=true;tabs();
 start(LESSONS[i][1].split(LESSONS[i][2]||' '))}
-function start(list){items=list.map(nfd);n=pos=good=bad=ms=last=0;miss={};finished=false;render()}
+function start(list){items=list.map(nfd);n=pos=good=bad=ms=last=t0=0;miss={};finished=false;timedRes=null;render()}
+function startWeak(){const wc=weakList();if(!wc.length){render('ਕੋਈ ਕਮਜ਼ੋਰ ਅੱਖਰ ਦਰਜ ਨਹੀਂ ਹੈ। ਕੁਝ ਪਾਠ ਕਰੋ; ਗ਼ਲਤੀਆਂ ਦਰਜ ਹੋਣ \'ਤੇ ਇੱਥੇ ਅਭਿਆਸ ਮਿਲੇਗਾ।');return}
+mode='weak';chosen=false;tabs();let pick=[];wc.forEach(c=>pick.push(...shuf(ALLW.filter(w=>w.includes(c))).slice(0,3)));
+pick=shuf([...new Set(pick)]);if(!pick.length)pick=wc.map(c=>'ਕ'+c);while(pick.length<8)pick=pick.concat(pick);
+wlabel=wc.map(show).join(' ');start(pick.slice(0,15))}
+function startTimed(){mode='timed';chosen=false;tabs();start(shuf(REALW).concat(shuf(REALW)))}
+function restart(){if(mode==='weak')startWeak();else if(mode==='timed')startTimed();else start(items)}
+function timerUI(){if(mode!=='timed')return;const el=t0?Math.min(60,(Date.now()-t0)/1000):0;$('ltitle').textContent='60 ਸਕਿੰਟ ਦੀ ਚੁਣੌਤੀ · ਬਾਕੀ ਸਮਾਂ: '+Math.ceil(60-el)+' ਸਕਿੰਟ';$('barfill').style.width=(100*el/60)+'%'}
+function endTimed(){finished=true;const b=best60.get(),w=n;timedRes={w,rec:w>(b.w||0),prev:b.w||0};best60.set({w:Math.max(w,b.w||0),k:Math.max(good,b.k||0)});weakUI();render()}
+setInterval(()=>{if(mode==='timed'&&t0&&!finished){if(Date.now()-t0>=60000)endTimed();else timerUI()}},250);
 function render(msg,err){
 const t=items[n]||'';$('end').hidden=!finished;
-$('ltitle').hidden=finished;$('ltitle').textContent=LESSONS[lesson][0].replace(/^(\d+)\.\s*/,'ਪਾਠ $1 · ');
+$('ltitle').hidden=finished;$('ltitle').textContent=mode==='weak'?'ਕਮਜ਼ੋਰ ਅੱਖਰਾਂ ਦਾ ਅਭਿਆਸ · '+wlabel:mode==='timed'?'60 ਸਕਿੰਟ ਦੀ ਚੁਣੌਤੀ':LESSONS[lesson][0].replace(/^(\d+)\.\s*/,'ਪਾਠ $1 · ');
+$('bWeak').setAttribute('aria-pressed',mode==='weak');$('bTimed').setAttribute('aria-pressed',mode==='timed');
 const tg=$('target');tg.hidden=finished;$('seq').hidden=finished;$('done').hidden=!finished;tg.textContent='';
 if(!finished){if(!t)tg.textContent='ਲਿਖਤ ਪੇਸਟ ਕਰੋ';else{const len=MAP[t.slice(pos,pos+2)]?2:1,part=(c,x)=>{if(!x)return;const e=document.createElement('span');e.className=c;e.textContent=x;tg.appendChild(e)};
 part('td',t.slice(0,pos));part('tc',t.slice(pos,pos+len));part('tr',t.slice(pos+len))}}
 tg.setAttribute('aria-label',t);$('typed').hidden=finished;$('typed').textContent=finished?'':t.slice(0,pos);
-const pct=finished?100:items.length?Math.round(100*(n+pos/Math.max(1,t.length))/items.length):0;$('barfill').style.width=pct+'%';document.querySelector('.bar').setAttribute('aria-valuenow',pct);
+const pct=finished?100:items.length?Math.round(100*(n+pos/Math.max(1,t.length))/items.length):0;$('barfill').style.width=pct+'%';document.querySelector('.bar').setAttribute('aria-valuenow',pct);timerUI();
 $('seq').innerHTML='';if(!finished)[...t].forEach((c,i)=>{const s=document.createElement('span');s.textContent=show(c);s.className=i<pos?'done':i===pos?'cur':'';$('seq').appendChild(s)});
 Object.values(keys).forEach(k=>k.classList.remove('next'));
 let h='';
-if(finished){const a=accuracy(),sp=ms>2000?Math.round(good/(ms/60000)):'–',st=a>=95?3:a>=85?2:1;
-$('stars').innerHTML=[1,2,3].map(i=>`<span class="${i<=st?'on':''}" style="--i:${i-1}">★</span>`).join('');
-$('dacc').textContent=a+'%';$('dspd').textContent=sp;
-$('redo').className=a>=95?'':'primary';$('next').className=a>=95?'primary':'';
-const w=Object.entries(miss).sort((x,y)=>y[1]-x[1]).slice(0,3).map(x=>show(x[0]));
-h=(a>=95?'ਸ਼ਾਬਾਸ਼! ਤੁਸੀਂ ਅਗਲੇ ਪਾਠ ਲਈ ਤਿਆਰ ਹੋ।':'95% ਸ਼ੁੱਧਤਾ ਤੱਕ ਇਹ ਪਾਠ ਦੁਹਰਾਓ।')+(w.length?' ਹੋਰ ਅਭਿਆਸ ਵਾਲੇ ਅੱਖਰ: '+w.join(', '):'')}
+if(finished){const a=accuracy(),sp=ms>2000?Math.round(good/(ms/60000)):'–',st=a>=95?3:a>=85?2:1,boxes=arr=>{$('bigs').innerHTML=arr.map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('')};
+const w=Object.entries(miss).sort((x,y)=>y[1]-x[1]).slice(0,3).map(x=>show(x[0])),more=w.length?' ਹੋਰ ਅਭਿਆਸ ਵਾਲੇ ਅੱਖਰ: '+w.join(', '):'';
+if(mode==='timed'){const r=timedRes||{w:n,rec:false,prev:0};$('stars').hidden=true;$('dtitle').textContent='ਸਮਾਂ ਪੂਰਾ!';boxes([[r.w,'ਸ਼ਬਦ'],[a+'%','ਸ਼ੁੱਧਤਾ'],[good,'ਕੁੰਜੀਆਂ/ਮਿੰਟ']]);
+$('redo').textContent='ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ';$('redo').className='primary';$('next').className='';
+h=(r.rec?(r.prev?`ਨਵਾਂ ਰਿਕਾਰਡ! ਪਹਿਲਾਂ ${r.prev} ਸ਼ਬਦ ਸੀ।`:'ਪਹਿਲਾ ਰਿਕਾਰਡ ਦਰਜ ਹੋ ਗਿਆ!'):`ਤੁਹਾਡਾ ਸਭ ਤੋਂ ਵਧੀਆ: ${best60.get().w||0} ਸ਼ਬਦ।`)+more}
+else{$('stars').hidden=false;$('stars').innerHTML=[1,2,3].map(i=>`<span class="${i<=st?'on':''}" style="--i:${i-1}">★</span>`).join('');
+$('dtitle').textContent=mode==='weak'?'ਅਭਿਆਸ ਪੂਰਾ ਹੋਇਆ!':'ਪਾਠ ਪੂਰਾ ਹੋਇਆ!';boxes([[a+'%','ਸ਼ੁੱਧਤਾ'],[sp,'ਕੁੰਜੀਆਂ/ਮਿੰਟ']]);
+$('redo').textContent=mode==='weak'?'ਨਵਾਂ ਅਭਿਆਸ ਕਰੋ':'ਇਹ ਪਾਠ ਦੁਬਾਰਾ ਕਰੋ';$('redo').className=a>=95&&mode==='lesson'?'':'primary';$('next').className=a>=95?'primary':'';
+h=(mode==='weak'?(a>=95?'ਸ਼ਾਬਾਸ਼! ਕਮਜ਼ੋਰ ਅੱਖਰਾਂ ਵਿੱਚ ਸੁਧਾਰ ਹੋ ਰਿਹਾ ਹੈ।':'ਇੱਕ ਵਾਰ ਹੋਰ ਕਰੋ, ਇਹ ਅੱਖਰ ਪੱਕੇ ਹੋ ਜਾਣਗੇ।'):(a>=95?'ਸ਼ਾਬਾਸ਼! ਤੁਸੀਂ ਅਗਲੇ ਪਾਠ ਲਈ ਤਿਆਰ ਹੋ।':'95% ਸ਼ੁੱਧਤਾ ਤੱਕ ਇਹ ਪਾਠ ਦੁਹਰਾਓ।'))+more}}
 else if(t){const c=t[pos],m=MAP[c];if(m&&hintsOn){keys[m.code].classList.add('next');if(m.shift)keys.ShiftLeft.classList.add('next');
 const lab=ROWS.flat().find(k=>k[0]===m.code)[1];const side=FINGER[m.code]||'';
 h=`ਦਬਾਓ: ${m.shift?'Shift + ':''}${lab} (${side}${m.shift?', Shift ਦੂਜੇ ਹੱਥ ਨਾਲ':''})`}}
 $('hint').textContent=(msg?msg+' ':'')+h;$('hint').className=err?'err':'';
-$('prog').textContent=items.length?`${Math.min(n+1,items.length)} / ${items.length}`:'–';
+$('prog').textContent=mode==='timed'?`${n} ਸ਼ਬਦ`:items.length?`${Math.min(n+1,items.length)} / ${items.length}`:'–';
 $('acc').textContent=good+bad?accuracy()+'%':'–';
-$('spd').textContent=ms>2000?Math.round(good/(ms/60000)):'–';
-$('next').hidden=lesson>=LESSONS.length-1}
+{const el=mode==='timed'?(finished?60:t0?(Date.now()-t0)/1000:0):ms/1000;$('spd').textContent=el>(mode==='timed'?3:2)?Math.round(good/(el/60)):'–'}
+$('next').hidden=mode!=='lesson'||lesson>=LESSONS.length-1}
 const accuracy=()=>Math.floor(100*good/Math.max(1,good+bad));
-function press(c){if(finished||!items[n])return;const now=Date.now();if(last)ms+=Math.min(now-last,5000);last=now;
-const d=nfd(c),t=items[n];
-if(t.startsWith(d,pos)){pos+=d.length;good++;if(pos>=t.length){n++;pos=0;if(n>=items.length){n=items.length-1;finished=true;
-{const b=store.get();b[lesson]=Math.max(b[lesson]||0,accuracy());store.set(b);tabs()}}}render()}
-else{bad++;miss[t[pos]]=(miss[t[pos]]||0)+1;render(`ਤੁਸੀਂ ${show(c)} ਦਬਾਇਆ।`,true)}}
+function press(c){if(finished||!items[n])return;const now=Date.now();
+if(mode==='timed'){if(!t0)t0=now;else if(now-t0>=60000){endTimed();return}}
+if(last)ms+=Math.min(now-last,5000);last=now;
+const d=nfd(c),t=items[n];let msg;
+if(t.startsWith(d,pos)){[...d].forEach(ch=>weakNote(ch,false));pos+=d.length;good++;
+const today=addKeys();streakUI();if(today===GOAL)msg='ਅੱਜ ਦਾ ਟੀਚਾ ਪੂਰਾ ਹੋ ਗਿਆ! ਲੜੀ: '+streak().s+' ਦਿਨ।';
+if(pos>=t.length){n++;pos=0;if(mode==='timed'&&n>=items.length-3)items=items.concat(shuf(REALW));
+if(n>=items.length){n=items.length-1;finished=true;
+if(mode==='lesson'){const b=store.get();b[lesson]=Math.max(b[lesson]||0,accuracy());store.set(b);tabs()}weakUI()}}render(msg)}
+else{bad++;miss[t[pos]]=(miss[t[pos]]||0)+1;weakNote(t[pos],true);weakUI();render(`ਤੁਸੀਂ ${show(c)} ਦਬਾਇਆ।`,true)}}
 document.addEventListener('keydown',e=>{
 if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='TEXTAREA'||finished||!items[n])return;
 const m=BYCODE[e.code];if(!m)return;e.preventDefault();if(e.repeat)return;
 const c=m[e.shiftKey?1:0];if(c)press(c)});
-$('again').onclick=$('redo').onclick=e=>{e.currentTarget.blur();start(items)};
+$('again').onclick=$('redo').onclick=e=>{e.currentTarget.blur();restart()};
+$('bWeak').onclick=e=>{e.currentTarget.blur();startWeak()};$('bTimed').onclick=e=>{e.currentTarget.blur();startTimed()};
+const pmsg=t=>{$('pmsg').textContent=t};
+function sanitize(o){if(!o||o.app!=='inscript-tutor')return null;const out={best3:{},days:{},weak:{},best60:{}},num=(v,max)=>{v=Number(v);return Number.isFinite(v)&&v>=0&&v<=max?Math.floor(v):0},has=k=>Object.prototype.hasOwnProperty.call(MAP,k);
+Object.entries(o.best3||{}).forEach(([k,v])=>{k=+k;if(Number.isInteger(k)&&k>=0&&k<LESSONS.length)out.best3[k]=num(v,100)});
+Object.entries(o.days||{}).forEach(([k,v])=>{if(/^\d{4}-\d{2}-\d{2}$/.test(k))out.days[k]=num(v,1e6)});
+Object.entries(o.weak||{}).forEach(([k,v])=>{if(k.length<=2&&has(k))out.weak[k]=num(v,1e4)});
+const b=o.best60||{};out.best60={w:num(b.w,999),k:num(b.k,9999)};return out}
+function loadProg(o){const x=sanitize(o);if(!x)throw new Error('bad');
+const b3=store.get();Object.entries(x.best3).forEach(([k,v])=>b3[k]=Math.max(b3[k]||0,v));store.set(b3);
+const L=log.get();Object.entries(x.days).forEach(([k,v])=>L[k]=Math.max(L[k]||0,v));log.set(L);
+const W=weak.get();Object.entries(x.weak).forEach(([k,v])=>W[k]=Math.max(W[k]||0,v));weak.set(W);
+const B=best60.get();best60.set({w:Math.max(B.w||0,x.best60.w),k:Math.max(B.k||0,x.best60.k)})}
+$('bSave').onclick=e=>{e.currentTarget.blur();const o={app:'inscript-tutor',v:1,saved:dkey(new Date()),best3:store.get(),days:log.get(),weak:weak.get(),best60:best60.get()};
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='inscript-progress-'+dkey(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);pmsg('ਤਰੱਕੀ ਦੀ ਫ਼ਾਈਲ ਡਾਊਨਲੋਡ ਹੋ ਗਈ।')};
+$('bLoad').onclick=e=>{e.currentTarget.blur();$('fLoad').click()};
+$('fLoad').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>2e5){pmsg('ਫ਼ਾਈਲ ਬਹੁਤ ਵੱਡੀ ਹੈ।');return}
+const r=new FileReader();r.onload=()=>{try{loadProg(JSON.parse(r.result));tabs();streakUI();weakUI();render();pmsg('ਤਰੱਕੀ ਵਾਪਸ ਆ ਗਈ।')}catch(x){pmsg('ਇਹ ਤਰੱਕੀ ਦੀ ਸਹੀ ਫ਼ਾਈਲ ਨਹੀਂ ਹੈ।')}};r.readAsText(f)};
 $('next').onclick=e=>{e.currentTarget.blur();select(lesson+1)};
-prefs();applyPrefs(false);select(0);chosen=false;tabs();
+prefs();applyPrefs(false);select(0);chosen=false;tabs();streakUI();weakUI();
 </script>
 </body>
 </html>
